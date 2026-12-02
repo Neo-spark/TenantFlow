@@ -1,7 +1,9 @@
 const mongoose = require("mongoose");
 const Tenant = require("../modules/tenants/tenant.model");
 
-const getTenantDatabase = async (tenantId) => {
+const getTenantDatabase = async (tenantId, options = {}) => {
+    const { requireActive = true } = options;
+
     if (!mongoose.isValidObjectId(tenantId)) {
         throw new TypeError("Invalid tenant ID");
     }
@@ -9,7 +11,11 @@ const getTenantDatabase = async (tenantId) => {
     const tenant = await Tenant.findById(tenantId)
         .select("databaseName status");
 
-    if (!tenant || tenant.status !== "active") {
+    if (!tenant) {
+        throw new Error("Tenant not found");
+    }
+
+    if (requireActive && tenant.status !== "active") {
         throw new Error("Tenant not found or inactive");
     }
 

@@ -20,7 +20,8 @@ const createTenant = async ({ name, slug, owner }) => {
         _id: tenantId,
         name: cleanName,
         slug: cleanSlug,
-        databaseName: `tenant_${tenantId.toString()}`
+        databaseName: `tenant_${tenantId.toString()}`,
+        ownerEmail: owner && owner.email ? owner.email.trim().toLowerCase() : undefined
     });
 
     await provisionTenant(tenant, owner);

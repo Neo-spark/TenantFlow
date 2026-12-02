@@ -29,6 +29,29 @@ const tenantSchema=new mongoose.Schema(
             enum:['active','provisioning','failed'],
             default:'provisioning',
             required:true
+        },
+        ownerEmail:
+        {
+            type:String,
+            lowercase:true,
+            trim:true,
+            select:false
+        },
+        provisioningAttempts:
+        {
+            type:Number,
+            default:0
+        },
+        lastProvisioningError:
+        {
+            type:String,
+            default:null,
+            select:false
+        },
+        provisionedAt:
+        {
+            type:Date,
+            default:null
         }
     },
     {
