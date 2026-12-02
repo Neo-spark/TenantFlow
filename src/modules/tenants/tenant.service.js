@@ -1,7 +1,8 @@
 const mongoose = require("mongoose");
 const Tenant = require("./tenant.model");
+const { provisionTenant } = require("./tenantProvisioning.service");
 
-const createTenant = async ({ name, slug }) => {
+const createTenant = async ({ name, slug, owner }) => {
     if (typeof name !== "string" || typeof slug !== "string") {
         throw new TypeError("Tenant name and slug must be strings");
     }
@@ -21,6 +22,8 @@ const createTenant = async ({ name, slug }) => {
         slug: cleanSlug,
         databaseName: `tenant_${tenantId.toString()}`
     });
+
+    await provisionTenant(tenant, owner);
 
     return {
         id: tenant._id.toString(),

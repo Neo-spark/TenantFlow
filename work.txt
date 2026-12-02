@@ -1,0 +1,15 @@
+CompanyHub SaaS - Work Log
+Date: 2026-12-02
+
+Completed today
+- Moved the app and server entry points under src and updated the package entry/start paths.
+- Replaced the PostgreSQL project configuration with MongoDB and Mongoose. Updated Docker Compose and .env, and removed the PostgreSQL and Prisma Client dependencies.
+- Set up tenant registration components: Tenant model, service, controller, Zod validator, validation middleware, and POST /api/tenants route.
+- Fixed tenant route wiring and middleware order so JSON parsing runs before the route.
+- Added a tenant-scoped User model factory, Role model factory, tenant database lookup helper, and tenant permission constants.
+- Added tenant provisioning states and a signup provisioning flow that creates the tenant's company_admin role and first user, hashes the password, and activates the tenant only after setup succeeds.
+- Confirmed the API root responds and the application can run on port 3000. The tenant POST endpoint still needs a successful Postman test.
+
+Next
+- Verify POST /api/tenants in Postman.
+- Build login, JWT authentication, verified tenant resolution, then RBAC enforcement.

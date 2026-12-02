@@ -26,8 +26,8 @@ const tenantSchema=new mongoose.Schema(
         status:
         {
             type:String,
-            enum:['active','inactive'],
-            default:'active',
+            enum:['active','provisioning','failed'],
+            default:'provisioning',
             required:true
         }
     },
