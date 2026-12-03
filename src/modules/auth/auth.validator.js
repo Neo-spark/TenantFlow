@@ -18,4 +18,6 @@ const loginSchema = z.object({
         })
 }).strict();
 
-module.exports = { loginSchema };
+const emptyBodySchema = z.object({}).strict();
+
+module.exports = { loginSchema, emptyBodySchema };
