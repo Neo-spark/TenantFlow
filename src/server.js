@@ -1,17 +1,20 @@
 
-require("dotenv").config();
+
+const { validateEnv } = require("./config/env");
 
 const app = require("./app");
 const { connectDB } = require("./config/database");
 
-const PORT = process.env.PORT || 5000;
+
 
 const startServer = async () => {
     try {
+        
+        const env = validateEnv(); // Get validated environment variables
         await connectDB();
 
-        app.listen(PORT, () => {
-            console.log(`Server running on port ${PORT}`);
+        app.listen(env.PORT, () => {
+            console.log(`Server running on port ${env.PORT}`);
         });
 
     } catch (error) {
