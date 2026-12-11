@@ -4,7 +4,7 @@ const cookieParser = require("cookie-parser");
 const tenantRoutes = require("./modules/tenants/tenant.routes");
 const authRoutes = require("./modules/auth/auth.routes");
 const userRoutes=require("./modules/users/user.routes");
-
+const notFound=require("./middleware/notFound");
 
 const app = express();
 app.use(cors({
@@ -22,4 +22,5 @@ app.get("/", (req, res) => {
     });
 });
 
+app.use(notFound);
 module.exports = app;
