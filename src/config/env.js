@@ -10,7 +10,8 @@ const envSchema = z.object({
     MONGODB_URI: z.string().trim().min(1, "is required"),
     JWT_SECRET: secretSchema,
     JWT_REFRESH_SECRET: secretSchema,
-    PORT: z.coerce.number().int().positive().default(5000)
+    PORT: z.coerce.number().int().positive().default(5000),
+    SHUTDOWN_TIMEOUT_MS: z.coerce.number().int().positive().default(10000)
 }).superRefine((env, ctx) => {
     if (env.JWT_SECRET === env.JWT_REFRESH_SECRET) {
         ctx.addIssue({
