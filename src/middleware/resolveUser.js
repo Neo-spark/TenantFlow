@@ -17,7 +17,7 @@ const resolveUser = async (req, res, next) => {
         const user = await User.findOne({
             _id: userId,
             status: "active"
-        }).select("_id name email");
+        }).select("_id name email roles");
 
         if (!user) {
             return res.status(401).json({ message: "User is unavailable" });
