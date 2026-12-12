@@ -5,6 +5,7 @@ const tenantRoutes = require("./modules/tenants/tenant.routes");
 const authRoutes = require("./modules/auth/auth.routes");
 const userRoutes=require("./modules/users/user.routes");
 const notFound=require("./middleware/notFound");
+const errorHandler = require("./middleware/errorHandler");
 
 const app = express();
 app.use(cors({
@@ -23,4 +24,5 @@ app.get("/", (req, res) => {
 });
 
 app.use(notFound);
+app.use(errorHandler);
 module.exports = app;
