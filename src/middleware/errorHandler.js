@@ -35,6 +35,8 @@ const getStatusCode = (error) => {
     return clientErrorStatuses.has(statusCode) ? statusCode : 500;
 };
 
+const isDuplicateKeyError = (error) => error.code === 11000;
+
 const errorHandler = (error, req, res, next) => {
     if (res.headersSent) {
         return next(error);
@@ -42,6 +44,7 @@ const errorHandler = (error, req, res, next) => {
 
     const statusCode = getStatusCode(error);
     const isProduction = process.env.NODE_ENV === "production";
+    const duplicateKeyError = isDuplicateKeyError(error);
 
     if (statusCode === 500) {
         console.error("Unhandled request error:", error);
@@ -49,12 +52,14 @@ const errorHandler = (error, req, res, next) => {
 
     const response = {
         success: false,
-        message: isProduction
-            ? publicMessages[statusCode]
-            : error.message || publicMessages[statusCode]
+        message: duplicateKeyError
+            ? publicMessages[409]
+            : isProduction
+                ? publicMessages[statusCode]
+                : error.message || publicMessages[statusCode]
     };
 
-    if (!isProduction && error.stack) {
+    if (!isProduction && !duplicateKeyError && error.stack) {
         response.stack = error.stack;
     }
 
