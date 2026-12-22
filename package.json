@@ -20,6 +20,8 @@
     "express-rate-limit": "^8.7.5",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.1",
+    "websocket": "^1.0.35",
+    "ws": "^8.23.4",
     "zod": "^4.6.7"
   }
 }
